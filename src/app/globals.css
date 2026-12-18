@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f3e8d2;
+  --foreground: #221813;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-handwriting: var(--font-caveat), ui-serif, Georgia, cursive;
+}
+
+/* Fondo de papel de carta antiguo con viñeta cálida y textura sutil */
+body {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 250, 238, 0.72), transparent 65%),
+    radial-gradient(ellipse at 50% 100%, rgba(168, 128, 72, 0.2), transparent 65%),
+    radial-gradient(circle at 15% 20%, rgba(182, 132, 42, 0.12), transparent 40%),
+    radial-gradient(circle at 85% 25%, rgba(122, 20, 29, 0.08), transparent 38%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(125, 92, 48, 0.025) 0px,
+      rgba(125, 92, 48, 0.025) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+  color: var(--foreground);
+}
+
+/* Borde tipo sello postal perforado con marco festivo navideño */
+.borde-sello-postal {
+  padding: 12px;
+  background-color: #fbf4e4;
+  background-image:
+    radial-gradient(circle at 10px 0, #e2cda8 4.5px, transparent 5px),
+    radial-gradient(circle at 10px 100%, #e2cda8 4.5px, transparent 5px),
+    radial-gradient(circle at 0 10px, #e2cda8 4.5px, transparent 5px),
+    radial-gradient(circle at 100% 10px, #e2cda8 4.5px, transparent 5px);
+  background-size:
+    20px 100%,
+    20px 100%,
+    100% 20px,
+    100% 20px;
+  background-position:
+    top left,
+    bottom left,
+    top left,
+    top right;
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  box-shadow:
+    0 18px 38px -18px rgba(45, 24, 12, 0.45),
+    inset 0 0 0 1px rgba(182, 132, 42, 0.55);
+}
+
+.borde-navideno-postal {
+  padding: 6px;
+  border-radius: 6px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #7a141d 0 11px,
+    #fcf6e8 11px 19px,
+    #143628 19px 30px,
+    #c99a3b 30px 36px,
+    #fcf6e8 36px 44px
+  );
+  box-shadow: inset 0 0 0 1px rgba(122, 20, 29, 0.25);
+}
+
+@keyframes parpadeo-luz {
+  0%,
+  100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px currentColor);
+  }
+  50% {
+    opacity: 0.45;
+    filter: drop-shadow(0 0 2px currentColor);
+  }
+}
+
+.luz-navidad-a {
+  will-change: opacity;
+  animation: parpadeo-luz 2.4s ease-in-out infinite;
+}
+
+.luz-navidad-b {
+  will-change: opacity;
+  animation: parpadeo-luz 2.4s ease-in-out infinite 1.2s;
+}
+
+.estampilla-perforada {
+  background-image: radial-gradient(circle at 6px 6px, transparent 0, transparent 2px, #fbf4e4 2.5px);
+}
+
+/* Animación sutil de nieve optimizada para GPU */
+@keyframes caer-nieve {
+  0% {
+    transform: translate3d(0, -8vh, 0);
+  }
+  50% {
+    transform: translate3d(var(--sway, 16px), 48vh, 0);
+  }
+  100% {
+    transform: translate3d(0, 108vh, 0);
+  }
+}
+
+.copo-nieve {
+  position: absolute;
+  top: -10vh;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 253, 248, 0.92) 0%,
+    rgba(255, 250, 238, 0.45) 65%,
+    transparent 100%
+  );
+  box-shadow: 0 0 6px rgba(182, 132, 42, 0.22);
+  will-change: transform;
+  animation-name: caer-nieve;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copo-nieve {
+    animation: none;
+    display: none;
+  }
+  .luz-navidad-a,
+  .luz-navidad-b {
+    animation: none;
+  }
+}
